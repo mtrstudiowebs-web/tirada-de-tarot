@@ -3,176 +3,167 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Martín Sosa, tarot</title>
-<meta name="description" content="Tiradas de tarot por WhatsApp para cuando algo se rompió: una separación, un engaño, una pelea. Te tiro las cartas y te explico con calma qué muestran.">
+<title>Martín Sosa, tarot por WhatsApp</title>
+<meta name="description" content="Tiro las cartas por WhatsApp. Me contás qué pasó, te mando la foto de la tirada y te explico qué veo.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23140f11'/%3E%3Cpath d='M16 5c5 7 6 11 6 14a6 6 0 0 1-12 0c0-3 1-7 6-14z' fill='%23e9b47c'/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Petrona:wght@400;500;600&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--noche:#140f11;--ciruela:#2c1823;--hueso:#f3eae3;--suave:#cdbcbd;--ceniza:#e8dfde;--tinta:#251920;--vino:#7a2f4c;--verde:#17804a}
+:root{color-scheme:dark;--noche:#171113;--hueso:#f1e8e0;--suave:#c9b8b7;--papel:#e9e0da;--tinta:#251920;--vela:#e9b47c;--verde:#17804a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--noche);color:var(--hueso);font:400 18px/1.6 'Libre Franklin','Segoe UI',sans-serif;overflow-x:clip}
-h1,h2,h3,.marca,.precio{font-family:Petrona,Georgia,serif;font-weight:500;line-height:1.12;margin:0;text-wrap:balance}
-h1{font-size:clamp(44px,6vw,76px);line-height:1.02}
-h2{font-size:clamp(33px,4vw,48px)}
-h3{font-size:26px}
-p,ul,dl{margin:0;padding:0}
-a{color:inherit;text-underline-offset:4px}
+body{margin:0;background:var(--noche);color:var(--hueso);font:400 21px/1.5 Petrona,Georgia,serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2{font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(44px,5vw,62px)}
+h2{font-size:31px}
+p{margin:0 0 .8em}
+ul{margin:0;padding:0;list-style:none}
+b{font-weight:600}
+a{color:inherit;text-underline-offset:3px}
 img,svg{display:block}
-:focus-visible{outline:3px solid #e9b47c;outline-offset:3px}
-.ancho{width:min(1160px,100% - 40px);margin-inline:auto}
-.wsp{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:10px 26px;border-radius:8px;background:var(--verde);color:#fff;font-weight:600;font-size:18px;line-height:1.25;text-decoration:none}
+:focus-visible{outline:3px solid var(--vela);outline-offset:3px}
+.ancho{width:min(1100px,100% - 40px);margin-inline:auto}
+.wsp{display:inline-flex;align-items:center;gap:11px;min-height:54px;padding:8px 22px;border-radius:5px;background:var(--verde);color:#fff;font-weight:600;font-size:21px;line-height:1.2;text-decoration:none}
 .wsp:hover{background:#0f6a3b}
-.wsp svg{width:24px;height:24px;flex:none}
+.wsp svg{width:23px;height:23px;flex:none}
+small{display:block;font-size:18px;line-height:1.4;color:var(--suave)}
 
-.inicio{position:relative;overflow:hidden}
-.inicio>img{position:absolute;inset:0 0 0 auto;width:56%;height:100%;object-fit:cover;object-position:50% 60%;-webkit-mask-image:linear-gradient(90deg,#0000,#000 45%);mask-image:linear-gradient(90deg,#0000,#000 45%)}
-.inicio .ancho{position:relative;min-height:min(780px,100svh);display:flex;flex-direction:column}
-.cabeza{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;padding:20px 0}
-.marca{font-size:25px;margin-right:auto;text-decoration:none}
-.cabeza a:not(.marca){padding:10px 0;font-size:17px}
-.hola{margin-block:auto;padding:40px 0 72px;max-width:570px}
-.hola p{font-size:20px;margin:22px 0 30px;max-width:46ch}
-.hola small{display:block;margin-top:16px;font-size:16px;color:var(--suave)}
+.cabeza{display:flex;gap:20px;align-items:baseline;padding:22px 0 0}
+.cabeza b{font-size:23px;margin-right:auto}
+.cabeza a{padding:8px 0}
 
-.paso{background:var(--ciruela);padding:80px 0 88px}
-.paso header p{max-width:56ch;margin-top:14px;color:var(--suave)}
-.elegir{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:32px 64px;margin-top:36px;align-items:start}
-fieldset{border:0;margin:0;padding:0;display:grid}
+.hoja{display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);gap:0 72px;padding:34px 0 72px}
+.hola{padding-top:34px}
+.hola h1{margin-bottom:22px}
+.hola .wsp{margin:8px 0 12px}
+.empezar{margin-top:64px}
+.empezar h2,.hola h1+p{margin-bottom:.45em}
+fieldset{border:0;margin:0 0 18px;padding:0}
 legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-.opcion{position:relative;display:flex;align-items:center;gap:16px;min-height:62px;padding:10px 4px;border-bottom:1px solid #6b4b5b;font-family:Petrona,Georgia,serif;font-size:23px;line-height:1.2;cursor:pointer;color:var(--suave)}
-.opcion:hover{color:var(--hueso)}
-.opcion input{appearance:none;flex:none;width:22px;height:22px;margin:0;border:2px solid #a98797;border-radius:50%;cursor:pointer}
-.opcion input:checked{border-color:#e9b47c;background:radial-gradient(#e9b47c 0 42%,#0000 46%)}
-.opcion:has(input:checked){color:var(--hueso);font-weight:600}
-.respuesta{background:var(--ceniza);color:var(--tinta);border-radius:12px;padding:30px clamp(20px,3vw,36px) 32px}
-.respuesta>p{font-size:19px;min-height:6.4em}
-.respuesta label{display:block;font-weight:600;margin:18px 0 8px}
-textarea{display:block;width:100%;min-height:128px;resize:vertical;padding:14px 16px;border:1px solid #9b8590;border-radius:8px;background:#fff;color:var(--tinta);font:400 18px/1.5 'Libre Franklin','Segoe UI',sans-serif}
-.respuesta .wsp{width:100%;margin-top:14px}
-.respuesta small{display:block;margin-top:14px;font-size:16px;line-height:1.5;color:#5d4a54}
+.opcion{display:flex;align-items:center;gap:13px;min-height:44px;width:fit-content;cursor:pointer}
+.opcion:hover{color:var(--vela)}
+.opcion input{accent-color:var(--vela);flex:none;width:19px;height:19px;margin:0;cursor:pointer}
+#contesta{font-style:italic;color:var(--vela);min-height:4.5em;margin-bottom:12px}
+label[for]{display:block;margin-bottom:6px}
+textarea{display:block;width:100%;min-height:124px;resize:vertical;padding:12px 14px;border:0;border-radius:3px;background:var(--papel);color:var(--tinta);font:400 21px/1.45 Petrona,Georgia,serif}
+.empezar .wsp{margin:14px 0 12px}
+.fotos img{width:100%;height:auto}
+.fotos img+img{width:64%;margin:22px 0 0 auto;aspect-ratio:1;object-fit:cover;object-position:50% 24%}
 
-.ejemplo{background:var(--ceniza);color:var(--tinta);padding:84px 0}
-.ejemplo header p{max-width:60ch;margin-top:14px}
-.cartas{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 44px;margin-top:40px}
-.cartas img{width:100%;max-width:236px;height:auto;aspect-ratio:1103/1920;object-fit:cover;border-radius:9px;box-shadow:0 12px 28px #25192055}
-.cartas h3{margin:22px 0 2px}
-.cartas em{display:block;font-style:normal;font-weight:600;color:var(--vino);margin-bottom:10px}
-.juntas{margin-top:48px;padding-top:30px;border-top:1px solid #b5a3aa;font-family:Petrona,Georgia,serif;font-size:clamp(24px,2.7vw,32px);line-height:1.3;max-width:34em;text-wrap:pretty}
+.tirada{background:var(--papel);color:var(--tinta);padding:60px 0 52px}
+.tirada .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:0 64px;align-items:start}
+.cartas{display:flex;gap:12px;padding-top:10px}
+.cartas img{flex:1;width:0;height:auto;aspect-ratio:1103/1920;object-fit:cover;border-radius:6px;box-shadow:0 2px 7px #2519205c}
+.cartas img:nth-child(1){transform:rotate(-1.3deg)}
+.cartas img:nth-child(2){transform:translateY(9px)}
+.cartas img:nth-child(3){transform:translateY(-3px) rotate(.9deg)}
+.tirada h2{margin-bottom:.45em}
 
-.claro{padding:88px 0;background:var(--noche)}
-.dos{display:grid;grid-template-columns:1fr 1fr;gap:40px 72px}
-.dos ul{list-style:none;margin-top:22px}
-.dos li{padding:16px 0;border-top:1px solid #4d3c43}
-.dos div:last-child li{color:var(--suave)}
+.resto{display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);gap:48px 72px;padding:66px 0 60px}
+.resto h2{margin-bottom:.5em}
+.precios li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px;margin-bottom:24px}
+.precios b{font-size:23px}
+.precios p{grid-column:1/-1;margin:0;color:var(--suave)}
+.precios p a{color:var(--hueso);white-space:nowrap}
+.amarres{padding-top:6px}
+.amarres h2{font-size:27px}
 
-.valores{background:var(--ciruela);padding:80px 0}
-.valores li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 40px;align-items:center;padding:26px 0;border-top:1px solid #6b4b5b}
-.valores ul{list-style:none;margin-top:32px}
-.valores li p{color:var(--suave);max-width:56ch;margin-top:4px}
-.precio{font-size:36px;font-variant-numeric:lining-nums}
-.valores a{padding:12px 0}
-
-.quien{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--noche)}
-.quien img{width:100%;height:100%;max-height:640px;object-fit:cover;object-position:50% 40%}
-.quien div{align-self:center;padding:64px clamp(20px,5vw,80px);max-width:640px}
-.quien p{margin:18px 0 28px}
-
-.ayuda{background:var(--ceniza);color:var(--tinta);padding:52px 0}
-.ayuda .ancho{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:16px 64px}
-.ayuda h2{font-size:clamp(28px,3vw,36px)}
+.ayuda{border-top:1px solid #57444a;padding:30px 0 34px}
+.ayuda p{max-width:720px;margin:0}
 .ayuda a{font-weight:600;white-space:nowrap}
-footer{padding:26px 0 96px;font-size:16px;color:var(--suave)}
-.flota{position:fixed;right:18px;bottom:18px;z-index:5;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--verde);color:#fff;box-shadow:0 4px 16px #0008}
+footer{padding:0 0 92px;font-size:17px;color:var(--suave)}
+.flota{position:fixed;right:18px;bottom:18px;z-index:5;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--verde);color:#fff;box-shadow:0 3px 12px #0008}
 .flota:hover{background:#0f6a3b}
-.flota svg{width:32px;height:32px}
+.flota svg{width:31px;height:31px}
 
-@media(max-width:820px){
-.inicio>img{inset:0 0 auto;width:100%;height:460px;object-position:50% 78%;-webkit-mask-image:linear-gradient(#000a 0,#000 40%,#0000);mask-image:linear-gradient(#000a 0,#000 40%,#0000)}
-.inicio .ancho{min-height:0}
-.hola{padding:210px 0 56px}
-.cabeza{gap:0 16px}.marca{font-size:22px}
-.elegir,.dos,.quien,.ayuda .ancho{grid-template-columns:minmax(0,1fr)}
-.paso,.ejemplo,.claro,.valores{padding-block:60px}
-.respuesta>p{min-height:0}
-.cartas{grid-template-columns:minmax(0,1fr);gap:40px}
-.cartas li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 20px;align-items:start}
-.cartas h3{margin-top:0}
-.quien img{height:380px;object-position:50% 18%}
-.valores li{grid-template-columns:minmax(0,1fr) auto}
-.valores li>div{grid-column:1/-1}
+@media(max-width:860px){
+.hoja{display:flex;flex-direction:column;padding:16px 0 48px}
+.fotos{display:contents}
+.fotos img{order:-1;width:calc(100% + 40px);max-width:none;margin-inline:-20px;height:290px;object-fit:cover;object-position:50% 74%}
+.fotos img+img{order:1;width:72%;height:auto;margin:44px 0 0 auto}
+.hola{padding-top:26px}
+.empezar{margin-top:48px}
+#contesta{min-height:0}
+.tirada .ancho,.resto{grid-template-columns:minmax(0,1fr)}
+.tirada{padding:44px 0 36px}
+.cartas{order:1;gap:8px;margin:6px 0 30px}
+.tirada .ancho{display:flex;flex-direction:column;align-items:stretch}
+.texto{display:contents}
+.texto>*{order:2}
+.texto>h2,.texto>.pregunta{order:0}
+.resto{padding:46px 0 40px}
 }
-@media(max-width:480px){.cabeza a[href="#ejemplo"]{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="globo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 21l1.500-4.600A9 9 0 1 1 7.900 19.800z"/><path fill="currentColor" d="M9.100 7.200c-.4 0-1.300.7-1.300 2 0 2.900 3.900 6.800 6.900 6.800 1.300 0 2.100-1 2.100-1.600 0-.3-2-1.500-2.400-1.500s-.8 1.100-1.200 1.100c-.6 0-3-2.100-3-2.900 0-.4.900-.8.900-1.300 0-.6-.9-2.600-2-2.600z"/></symbol></svg>
 
+<header class="cabeza ancho"><b>Martín Sosa</b><a href="#precios">Cuánto sale</a></header>
 <main>
-<section class="inicio">
-<img src="https://images.unsplash.com/photo-1583078415880-ada7e5ba9b18?auto=format&fit=crop&w=1200&q=72" srcset="https://images.unsplash.com/photo-1583078415880-ada7e5ba9b18?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1583078415880-ada7e5ba9b18?auto=format&fit=crop&w=1200&q=72 1200w" sizes="(max-width:820px) 100vw, 56vw" alt="" fetchpriority="high">
-<div class="ancho">
-<header class="cabeza"><a class="marca" href="./">Martín Sosa, tarot</a><a href="#ejemplo">Un ejemplo</a><a href="#valores">Valores</a></header>
+<div class="hoja ancho">
 <div class="hola">
 <h1>Contame qué&nbsp;pasó</h1>
-<p>Soy Martín y tiro las cartas. Si te dejaron, te mintieron o no sabés cómo seguir, las miramos juntos y te explico con calma qué muestran.</p>
-<a class="wsp" data-msj="Hola Martín. Estoy pasando un momento difícil y quiero una tirada."><svg aria-hidden="true"><use href="#globo"/></svg>Escribirme por WhatsApp</a>
-<small>Lo que me contás queda entre nosotros.</small>
-</div>
-</div>
-</section>
+<p>Me llamo Martín y tiro las cartas. Me escribe gente recién separada, o que se enteró de algo que no quería saber. Casi nadie viene por curiosidad.</p>
+<p>Es por WhatsApp. Vos me contás, yo tiro, te mando la foto de las cartas y te explico en un audio qué veo. Si algo no se entiende me preguntás.</p>
+<a class="wsp" data-msj="Hola Martín, ¿cómo va? Quería pedirte una tirada."><svg aria-hidden="true"><use href="#globo"/></svg>Escribime por WhatsApp</a>
+<small>Lo que me cuentes no sale de ahí.</small>
 
-<section class="paso" id="empezar"><div class="ancho">
-<header><h2>¿Qué te trajo hasta acá?</h2><p>Elegí lo que más se parezca. Te ayudo con el primer mensaje, que suele ser lo más difícil de escribir.</p></header>
-<div class="elegir">
+<section class="empezar" id="empezar">
+<h2>¿No sabés cómo arrancar?</h2>
+<p>Marcá lo que más se parezca y te dejo el mensaje empezado.</p>
 <fieldset id="opciones"><legend>Qué te pasó</legend></fieldset>
-<div class="respuesta">
 <p id="contesta" aria-live="polite"></p>
-<label for="mensaje">Tu mensaje. Cambialo como quieras:</label>
+<label for="mensaje">Tu mensaje, cambiale lo que quieras:</label>
 <textarea id="mensaje" rows="4"></textarea>
-<a class="wsp" id="mandar"><svg aria-hidden="true"><use href="#globo"/></svg>Seguir en WhatsApp</a>
-<small>Esta página no guarda nada. El mensaje sale recién cuando lo mandás vos.</small>
-</div>
-</div>
-</div></section>
-
-<section class="ejemplo" id="ejemplo"><div class="ancho">
-<header><h2>Así te explico una tirada</h2><p>Un ejemplo, para que sepas qué vas a recibir. La pregunta es “me dejó hace un mes y no entiendo por qué”.</p></header>
-<ul class="cartas">
-<li><img loading="lazy" width="1103" height="1920" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Swords03.jpg/500px-Swords03.jpg" alt="Tres de Espadas: un corazón atravesado por tres espadas, con nubes y lluvia"><div><h3>Tres de Espadas</h3><em>Lo que pasó</em><p>Un corazón atravesado. No te lo voy a suavizar: esto dolió, y mucho. Pero mirá la lluvia de atrás. Es una tormenta, no el clima de toda tu vida.</p></div></li>
-<li><img loading="lazy" width="1121" height="1920" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Cups05.jpg/500px-Cups05.jpg" alt="Cinco de Copas: una figura de capa negra mira tres copas caídas; detrás quedan dos en pie"><div><h3>Cinco de Copas</h3><em>Dónde estás hoy</em><p>La figura mira las tres copas que se cayeron. Detrás quedan dos en pie que todavía no ve. Hoy estás contando lo que perdiste, y es lógico.</p></div></li>
-<li><img loading="lazy" width="1114" height="1919" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/RWS_Tarot_17_Star.jpg/500px-RWS_Tarot_17_Star.jpg" alt="La Estrella: una mujer vierte agua de noche, bajo un cielo con estrellas"><div><h3>La Estrella</h3><em>Hacia dónde va</em><p>Una noche tranquila después de todo eso. No dice si esa persona vuelve o no. Habla de vos: de recuperar la calma, de a poco.</p></div></li>
-</ul>
-<p class="juntas">Las tres juntas: el golpe fue real, todavía estás mirando lo que se cayó, y lo que sigue es más sereno. De ahí en más, me preguntás lo que necesites.</p>
-</div></section>
-
-<section class="claro"><div class="ancho dos">
-<div><h2>Lo que hago</h2><ul><li>Primero te escucho y después tiro.</li><li>Te muestro las cartas y te explico cada una.</li><li>Si sale algo difícil, te lo digo con cuidado, pero te lo digo.</li></ul></div>
-<div><h2>Lo que no hago</h2><ul><li>Amarres ni trabajos para que alguien vuelva.</li><li>Prometerte lo que va a hacer otra persona.</li><li>Asustarte con daños o maldiciones para cobrarte más.</li></ul></div>
-</div></section>
-
-<section class="valores" id="valores"><div class="ancho">
-<h2>Valores</h2>
-<ul>
-<li><div><h3>Una pregunta</h3><p>Tres cartas sobre algo puntual. Te mando la foto y un audio por WhatsApp.</p></div><span class="precio">$6.000</span><a data-msj="Hola Martín. Quiero una tirada de una pregunta.">Pedir esta tirada</a></li>
-<li><div><h3>Pareja y vínculos</h3><p>Cinco cartas: vos, la otra persona y lo que hay entre los dos. Foto y audio largo.</p></div><span class="precio">$10.000</span><a data-msj="Hola Martín. Quiero la tirada de pareja y vínculos.">Pedir esta tirada</a></li>
-<li><div><h3>Sesión completa</h3><p>Diez cartas y 45 minutos para hablarlo con tiempo, por videollamada.</p></div><span class="precio">$18.000</span><a data-msj="Hola Martín. Quiero una sesión completa por videollamada.">Pedir esta tirada</a></li>
-</ul>
-</div></section>
-
-<section class="quien">
-<img loading="lazy" width="900" height="1350" src="https://images.unsplash.com/photo-1699458586548-5e2c0c99dad9?auto=format&fit=crop&w=1000&q=70" alt="Una mano enciende una vela en un living">
-<div><h2>Del otro lado te leo yo</h2><p>No hace falta que lo cuentes ordenado ni que sepas qué preguntar. Escribime como te salga y lo vamos viendo.</p><a class="wsp" data-msj="Hola Martín. Estoy pasando un momento difícil y quiero una tirada."><svg aria-hidden="true"><use href="#globo"/></svg>Escribirme por WhatsApp</a></div>
+<a class="wsp" id="mandar"><svg aria-hidden="true"><use href="#globo"/></svg>Pasarlo a WhatsApp</a>
+<small>No me llega nada hasta que lo mandes desde ahí.</small>
 </section>
+</div>
+<div class="fotos">
+<img width="1200" height="1800" src="https://images.unsplash.com/photo-1583078415880-ada7e5ba9b18?auto=format&fit=crop&w=900&h=1350&q=72" alt="Cartas de tarot sobre una mesa oscura, con velas prendidas al lado" fetchpriority="high">
+<img loading="lazy" width="800" height="1000" src="https://images.unsplash.com/photo-1699458586548-5e2c0c99dad9?auto=format&fit=crop&w=800&q=70" alt="Una mano prende una vela en un living">
+</div>
+</div>
 
-<section class="ayuda"><div class="ancho">
-<h2>Si hoy se te hace demasiado</h2>
-<p>Las cartas acompañan, pero no reemplazan a un profesional ni a alguien cercano. Si pensás en hacerte daño, podés hablar ahora con el <a href="https://www.asistenciaalsuicida.org.ar/">Centro de Asistencia al Suicida</a>: <a href="tel:135">135</a> desde Capital y Gran Buenos Aires, o <a href="tel:08003451435">0800 345 1435</a> desde todo el país. Si hay peligro inmediato, llamá al <a href="tel:911">911</a>.</p>
+<section class="tirada" id="ejemplo"><div class="ancho">
+<div class="cartas">
+<img loading="lazy" width="1103" height="1920" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Swords03.jpg/500px-Swords03.jpg" alt="Tres de Espadas: un corazón atravesado por tres espadas, con nubes y lluvia">
+<img loading="lazy" width="1121" height="1920" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Cups05.jpg/500px-Cups05.jpg" alt="Cinco de Copas: una figura de capa negra mira tres copas caídas; detrás quedan dos en pie">
+<img loading="lazy" width="1114" height="1919" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/RWS_Tarot_17_Star.jpg/500px-RWS_Tarot_17_Star.jpg" alt="La Estrella: una mujer vierte agua de noche, bajo un cielo con estrellas">
+</div>
+<div class="texto">
+<h2>Para que veas cómo es</h2>
+<p class="pregunta">Supongamos que me escribís “me dejó hace un mes y no entiendo por qué”. Tiro tres y salen estas.</p>
+<p>El <b>Tres de Espadas</b> no necesita mucha explicación, es un corazón con tres espadas clavadas. Ahí no te cuento nada nuevo: te dolió y te sigue doliendo.</p>
+<p>En el <b>Cinco de Copas</b> fijate en el de la capa negra. Mira las tres copas que se volcaron. Atrás tiene dos paradas y ni se enteró. No te voy a decir “mirá el lado bueno”, porque al mes nadie puede. Pero están.</p>
+<p>Y <b>La Estrella</b> me gusta que salga al final. No dice que vuelva, te lo aclaro porque es lo primero que uno quiere preguntar. Habla de aflojar, de volver a dormir de corrido. Después de un mes así no es poco.</p>
+<p>De ahí seguimos con lo que me quieras preguntar.</p>
+</div>
 </div></section>
+
+<div class="resto ancho">
+<section id="precios">
+<h2>Cuánto sale</h2>
+<ul class="precios">
+<li><b>Una pregunta</b><b>$6.000</b><p>Tres cartas, foto y audio. Para algo puntual, tipo “¿le escribo o no?”. <a data-msj="Hola Martín, quiero una tirada de una pregunta." aria-label="Pedir una pregunta">Pedila acá</a></p></li>
+<li><b>Por tu pareja, o tu ex</b><b>$10.000</b><p>Cinco cartas y un audio más largo, porque acá siempre hay más para hablar. <a data-msj="Hola Martín, quiero la tirada de pareja." aria-label="Pedir la tirada de pareja">Pedila acá</a></p></li>
+<li><b>Por videollamada</b><b>$18.000</b><p>Diez cartas. Son 45 minutos, y si nos pasamos un rato no pasa nada. <a data-msj="Hola Martín, quiero una tirada por videollamada." aria-label="Pedir la videollamada">Pedila acá</a></p></li>
+</ul>
+<p>Me pagás antes, por transferencia o Mercado Pago. Contesto de lunes a sábado, de 14 a 22. Si no podés dormir y me escribís a las tres de la mañana está bien, lo leo cuando me levanto.</p>
+</section>
+<section class="amarres">
+<h2>Amarres no hago</h2>
+<p>Ni endulzamientos, ni nada para que alguien vuelva. Tampoco te voy a decir que tenés un daño encima. Si alguien te dijo eso y te pidió plata para sacártelo, no le pagues.</p>
+<p>Y si en las cartas sale algo feo te lo digo, pero no para asustarte.</p>
+</section>
+</div>
+
+<section class="ayuda ancho">
+<p><b>Si se te cruzó hacerte daño, no me escribas a mí primero.</b> Yo tiro cartas. Llamá al <a href="https://www.asistenciaalsuicida.org.ar/" style="white-space:normal">Centro de Asistencia al Suicida</a>, que están para eso: <a href="tel:135">135</a> desde Capital y Gran Buenos Aires, <a href="tel:08003451435">0800 345 1435</a> desde el resto del país. Si es una emergencia, <a href="tel:911">911</a>.</p>
+</section>
 </main>
-<footer><div class="ancho">Nombre, precios y textos de ejemplo. Fotos: <a href="https://unsplash.com/photos/si5pz0siQVM">Anne Nygård</a> y <a href="https://unsplash.com/photos/ve9yv6BciKI">Katya Azimova</a>, en Unsplash.</div></footer>
-<a class="flota" aria-label="Escribir por WhatsApp" data-msj="Hola Martín. Estoy pasando un momento difícil y quiero una tirada."><svg aria-hidden="true"><use href="#globo"/></svg></a>
+<footer class="ancho">Nombre, precios, horarios y textos de ejemplo. Fotos de <a href="https://unsplash.com/photos/si5pz0siQVM">Anne Nygård</a> y <a href="https://unsplash.com/photos/ve9yv6BciKI">Katya Azimova</a>, de Unsplash.</footer>
+<a class="flota" aria-label="Escribir por WhatsApp" data-msj="Hola Martín, ¿cómo va? Quería pedirte una tirada."><svg aria-hidden="true"><use href="#globo"/></svg></a>
 
 <script>{
 // Número de WhatsApp con código de país y sin signos, por ejemplo 54911XXXXXXXX.
@@ -183,12 +174,12 @@ document.querySelectorAll('[data-msj]').forEach((a) => { a.href = wa(a.dataset.m
 
 // opción, respuesta, mensaje sugerido
 const CASOS = [
-['Me dejó', 'Duele, y encima quedan mil preguntas sin contestar. Con las cartas miramos qué pasó entre ustedes, cómo quedaste vos y qué te hace falta ahora.', 'Hola Martín. Me dejó mi pareja y no termino de entender qué pasó. Quiero una tirada.'],
-['Me engañaron', 'La bronca y la duda llegan juntas. Miramos qué se rompió, qué es lo que más te pesa hoy y qué necesitás para decidir con calma.', 'Hola Martín. Me engañaron y no sé qué hacer. Quiero una tirada.'],
-['Nos peleamos y no hablamos', 'El silencio desgasta. Miramos qué hay detrás de la pelea, qué podés hacer de tu lado y qué no depende de vos.', 'Hola Martín. Me peleé con alguien importante para mí y no nos hablamos. Quiero una tirada.'],
-['No dejo de pensar en alguien', 'Pasa, y cansa. Miramos qué te sigue atando a esa persona, qué lugar ocupa hoy y qué te ayudaría a aflojar.', 'Hola Martín. No puedo dejar de pensar en una persona. Quiero una tirada.'],
-['Me quedé sin trabajo', 'Es la plata, pero también cómo te ves vos. Miramos cómo te pegó, con qué contás y qué te conviene atender primero.', 'Hola Martín. Me quedé sin trabajo y no sé para dónde ir. Quiero una tirada.'],
-['Es otra cosa', 'No hace falta que tenga nombre. Contámelo como te salga y vemos juntos qué preguntarles a las cartas.', 'Hola Martín. Estoy pasando un momento difícil y quiero una tirada.'],
+['Me dejó', 'Uf. ¿Hace mucho? Ponémelo también, que cambia bastante lo que les pregunto a las cartas.', 'Hola Martín, me dejó mi pareja y no termino de entender qué pasó. ¿Me tirás las cartas?'],
+['Me engañaron', 'Qué feo. No tenés que decidir nada hoy, eh.', 'Hola Martín, me enteré de que me engañaron y no sé qué hacer. ¿Me tirás las cartas?'],
+['Nos peleamos y no hablamos', '¿Quién dejó de hablar primero? Contame eso y hace cuánto fue.', 'Hola Martín, me peleé con alguien que quiero mucho y no nos hablamos. ¿Me tirás las cartas?'],
+['No dejo de pensar en alguien', 'Puede ser alguien de hace diez años, no importa. Escribime igual.', 'Hola Martín, no puedo dejar de pensar en una persona y ya me cansé. ¿Me tirás las cartas?'],
+['Me quedé sin trabajo', 'Las cartas no te van a conseguir trabajo, te lo digo de entrada. A veces ayudan a ordenar un poco la cabeza antes de salir a buscar.', 'Hola Martín, me quedé sin trabajo y no sé para dónde arrancar. ¿Me tirás las cartas?'],
+['Otra cosa', 'Dale, contame. Si es largo o no sabés cómo explicarlo, mandame un audio.', 'Hola Martín, no estoy bien y quería pedirte una tirada. Te cuento:'],
 ];
 const mensaje = $('mensaje');
 const enlazar = () => { $('mandar').href = wa(mensaje.value); };
