@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Hora Bruja</title>
+<meta name="description" content="Tiradas de tarot por WhatsApp o videollamada. Te tiro las cartas y te explico qué significa lo que salió.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f2a20'/%3E%3Cpath d='M20 5a11 11 0 1 0 6 17A10 10 0 0 1 20 5z' fill='%23ffb13d'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800&family=Grenze:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--noche:#0f2a20;--tinta:#17130e;--hueso:#eadfc4;--sangre:#a5231d;--fuego:#ffb13d;--musgo:#8aa548;--madera:#3a2116}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--noche);color:var(--hueso);font:400 20px/1.45 Grenze,Georgia,serif;overflow-x:clip}
+h1,h2,h3,.marca,.precio,.carta b,.carta i{font-family:'Grenze Gotisch',Grenze,Georgia,serif;font-weight:800;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(38px,5vw,60px)}
+p{margin:0}
+a{color:inherit}
+svg{display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--fuego);outline-offset:4px}
+.ancho{width:min(1240px,100% - 40px);margin-inline:auto}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:6px 28px;border:0;border-radius:255px 18px 225px 18px/18px 225px 18px 255px;background:var(--fuego);color:var(--tinta);font-weight:600;font-size:21px;text-decoration:none;text-align:center}
+.boton:hover{background:#ffd07f}
+.boton.hueco{background:none;color:var(--hueso);box-shadow:inset 0 0 0 2px var(--hueso)}
+.boton.hueco:hover{background:var(--hueso);color:var(--tinta)}
+
+/* viga y yuyos colgando */
+.viga{position:relative;z-index:2;background:repeating-linear-gradient(178deg,#0000 0 9px,#0003 9px 11px),var(--madera);box-shadow:0 5px 0 #1c0f09}
+.viga .ancho{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;padding-block:8px}
+.marca{font-size:32px;margin-right:auto;text-decoration:none;padding-block:6px}
+.viga a:not(.marca){padding-block:10px}
+.yuyos{position:absolute;top:0;left:50%;translate:-50%;width:1500px;height:150px;pointer-events:none}
+
+/* cuarto */
+.cuarto{position:relative;overflow:hidden;background:radial-gradient(circle at 78% 45%,#1f5140,#0000 46%),repeating-linear-gradient(0deg,#0000 0 62px,#0a1f17 62px 65px),var(--noche)}
+.cuarto .ancho{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px 48px;align-items:end}
+.dicho{padding:136px 0 48px}
+h1{font-size:clamp(46px,6.4vw,84px);line-height:.92;margin-bottom:20px}
+.dicho p{font-size:23px;max-width:34ch;margin-bottom:26px}
+.ventana{width:100%;max-width:500px;justify-self:end;position:relative;padding-top:26px}
+.escoba{animation:volar 14s ease-in-out infinite alternate}
+.ojos{animation:pestanear 6s infinite;transform-origin:163px 354px}
+@keyframes volar{from{transform:translate(56px,14px) rotate(-3deg)}50%{transform:translate(0,-12px) rotate(3deg)}to{transform:translate(-60px,8px) rotate(-2deg)}}
+@keyframes pestanear{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+
+/* mesa */
+.mesa{position:relative;overflow:hidden;background:repeating-linear-gradient(91deg,#0000 0 150px,#1c0f0988 150px 153px),repeating-linear-gradient(1deg,#0000 0 13px,#24130c66 13px 14px),var(--madera);border-top:14px solid #55331f;padding:30px 0 64px}
+.circulo{position:absolute;left:50%;top:-40px;translate:-50%;width:1180px;height:620px;opacity:.28}
+.mesa .ancho{position:relative;isolation:isolate}
+.puestos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px;margin-top:26px}
+.puesto{position:relative;text-align:center}
+.luz{position:absolute;z-index:-1;left:50%;top:90px;width:680px;height:680px;translate:-50% -50%;background:radial-gradient(circle,#ffb13d88,#ff8a2433 38%,#0000 68%);opacity:0;transition:opacity .9s;pointer-events:none}
+.on .luz{opacity:1}
+.vela{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:14px;width:100%;padding:0;border:0;background:none}
+.vela>svg{width:74px;flex:none;overflow:visible}
+.llama{opacity:0;transform-origin:35px 62px;transition:opacity .4s}
+.on .llama{opacity:1;animation:arder 1.6s ease-in-out infinite alternate}
+@keyframes arder{0%{transform:scale(1,1) skewX(2deg)}40%{transform:scale(.93,1.07) skewX(-3deg)}100%{transform:scale(1.04,.95) skewX(1deg)}}
+.carta{width:min(186px,52vw);aspect-ratio:100/164;perspective:900px;transition:translate .25s}
+.vela:hover .carta{translate:0 -6px}
+.giro{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.8,.3,1)}
+.on .giro{transform:rotateY(180deg)}
+.dorso,.frente{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;box-shadow:7px 9px 0 #150a06}
+.dorso{background:var(--sangre);border:6px solid var(--hueso);overflow:hidden}
+.dorso svg{width:100%;height:100%}
+.frente{transform:rotateY(180deg);background:var(--hueso);color:var(--tinta);padding:7px;display:flex;flex-direction:column}
+.frente svg{flex:1;min-height:0;width:100%;border:2px solid var(--tinta)}
+.carta i{font:600 20px/1 Grenze,Georgia,serif;padding-bottom:4px}
+.carta b{font-size:23px;padding-top:6px;white-space:nowrap}
+.dice{position:relative;margin:24px auto 0;max-width:34ch}
+.dice h3{font-size:32px;margin-bottom:6px}
+.dice strong{display:block;text-wrap:balance;font-size:22px;font-weight:600;line-height:1.3;margin-bottom:6px}
+.junto{position:relative;margin-top:44px;padding-top:30px;border-top:3px solid #ffb13d66;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 48px;align-items:center}
+.junto p:first-child,.junto .frase{font-family:'Grenze Gotisch',Grenze,serif;font-weight:600;font-size:clamp(28px,3.2vw,40px);line-height:1.1;text-wrap:balance}
+.junto small{display:block;font:400 18px/1.4 Grenze,Georgia,serif;margin-top:12px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+
+/* estante */
+.estante{background:#5e1618;padding:72px 0 80px}
+.estante header{display:flex;flex-wrap:wrap;gap:12px 56px;align-items:end;justify-content:space-between}
+.estante header p{max-width:42ch;font-size:21px}
+.frascos{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.frascos li{display:flex;border-bottom:20px solid var(--madera);box-shadow:0 7px 0 #24130c;padding:74px clamp(8px,1.8vw,24px) 0}
+.frasco{position:relative;flex:1;display:flex;padding:58px 20px 26px;border:4px solid #eadfc499;border-radius:86px 86px 24px 24px;background:linear-gradient(90deg,#fff3 0 5%,#fff0 5% 91%,#0003 91%),linear-gradient(#eadfc426 0 46px,#0000 46px),var(--jugo)}
+.frasco::before,.frasco::after{content:'';position:absolute;left:50%;translate:-50%}
+.frasco::before{top:-36px;width:118px;height:36px;border:4px solid #eadfc499;border-bottom:0;background:#eadfc426}
+.frasco::after{top:-66px;width:96px;height:44px;border-radius:8px 8px 3px 3px;background:linear-gradient(90deg,#c08b55 70%,#94632f 70%)}
+.etiqueta{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;background:var(--hueso);color:var(--tinta);padding:22px 16px 18px;outline:2px solid var(--tinta);outline-offset:-8px}
+.etiqueta h3{font-size:clamp(30px,3vw,38px)}
+.etiqueta p{max-width:25ch;line-height:1.35}
+.precio{font-size:48px;margin-top:auto;color:var(--sangre)}
+.etiqueta .boton{background:var(--tinta);color:var(--hueso);min-height:48px;padding-inline:22px;font-size:20px}
+.etiqueta .boton:hover{background:var(--sangre)}
+
+/* libro */
+.libro{padding:80px 0;background:radial-gradient(circle at 50% 40%,#1f5140,#0000 60%),var(--noche)}
+.hojas{position:relative;display:grid;grid-template-columns:1fr 1fr;color:var(--tinta);background:var(--sangre);padding:14px;border-radius:14px;box-shadow:14px 16px 0 #07150f}
+.hoja{position:relative;padding:44px clamp(22px,4vw,56px) 48px;background:var(--hueso)}
+.hoja:first-child{border-radius:8px 0 0 8px;background:linear-gradient(90deg,#0000 86%,#17130e44),var(--hueso)}
+.hoja:last-child{border-radius:0 8px 8px 0;background:linear-gradient(270deg,#0000 86%,#17130e44),var(--hueso)}
+.hoja h2{font-size:clamp(34px,3.8vw,48px);margin-bottom:22px;padding-right:44px}
+.hoja ol{margin:0;padding:0;list-style:none;display:grid;gap:20px}
+.hoja li{display:grid;grid-template-columns:58px 1fr;gap:16px;align-items:start}
+.hoja li svg{width:58px}
+.hoja h3{font-size:27px;margin-bottom:4px}
+.dudas{display:grid;gap:20px}
+.senalador{position:absolute;top:0;right:44px;width:26px;height:92px;background:var(--sangre);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%)}
+
+/* caldero */
+.cierre{position:relative;overflow:hidden;background:var(--musgo);color:#0b1d15}
+.cierre .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;align-items:end}
+.cierre .texto{padding:76px 0}
+.cierre h2{font-size:clamp(44px,6vw,78px);line-height:1;margin-bottom:16px}
+.cierre p{font-size:22px;max-width:36ch;margin-bottom:26px}
+.cierre .boton{background:#0b1d15;color:var(--hueso)}
+.cierre .boton:hover{background:var(--sangre)}
+.burbuja{animation:subir 4s ease-in infinite}
+.burbuja:nth-child(2){animation-delay:-1.4s}.burbuja:nth-child(3){animation-delay:-2.7s}
+@keyframes subir{from{transform:none;opacity:1}to{transform:translateY(-110px);opacity:0}}
+footer{background:#07150f;padding:22px 0 28px;font-size:18px}
+
+@media(max-width:820px){
+.cuarto .ancho,.cierre .ancho,.junto,.hojas{grid-template-columns:minmax(0,1fr)}
+.viga .ancho{gap:0 10px}.marca{font-size:24px}
+.dicho{padding:136px 0 0}
+.ventana{justify-self:center;max-width:400px;padding-top:10px}
+.puestos,.frascos{grid-template-columns:minmax(0,1fr)}
+.puestos{gap:48px}
+.frascos li{padding-inline:0}
+.hoja:first-child{border-radius:8px 8px 0 0;background:var(--hueso);padding-bottom:20px}
+.hoja:last-child{border-radius:0 0 8px 8px;background:var(--hueso);padding-top:24px}
+.senalador{display:none}
+.cierre .texto{padding:56px 0 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="viga"><div class="ancho">
+<a class="marca" href="#arriba">La Hora Bruja</a>
+<a href="#mesa">Probar</a><a href="#tiradas">Tiradas</a><a href="#dudas">Dudas</a>
+</div></header>
+
+<main id="arriba">
+<section class="cuarto">
+<svg class="yuyos" id="yuyos" viewBox="0 0 1500 150" aria-hidden="true"></svg>
+<div class="ancho">
+<div class="dicho">
+<h1>Te tiro las cartas y te explico qué salió</h1>
+<p>Vos traés la pregunta. Yo tiro, te muestro cada carta y te digo qué significa para vos.</p>
+<a class="boton" href="#tiradas">Pedir una tirada</a>
+</div>
+<svg class="ventana" viewBox="0 0 560 512" role="img" aria-label="Ventana de noche: una bruja en escoba cruza la luna y un gato negro mira desde el alféizar">
+<defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c3a35"/><stop offset="1" stop-color="#3f8a6b"/></linearGradient>
+<clipPath id="vidrio"><path d="M70 482V235C70 120 175 60 280 34C385 60 490 120 490 235V482z"/></clipPath></defs>
+<path d="M38 500V232C38 96 166 26 280 0C394 26 522 96 522 232V500z" fill="#2c4a3b"/>
+<path d="M38 500V232C38 96 166 26 280 0L280 34C175 60 70 120 70 235V500z" fill="#20382c"/>
+<g stroke="#152a20" stroke-width="4"><path d="M38 300H70M38 380H70M490 300H522M490 380H522M62 160L92 176M498 160L468 176M140 74L160 98M420 74L400 98"/></g>
+<g clip-path="url(#vidrio)">
+<rect x="60" y="20" width="440" height="470" fill="url(#cielo)"/>
+<circle cx="318" cy="206" r="142" fill="#e9e7b2" opacity=".14"/>
+<circle cx="318" cy="206" r="104" fill="#ece9b8"/>
+<g fill="#d2d092"><circle cx="280" cy="176" r="17"/><circle cx="350" cy="250" r="24"/><circle cx="362" cy="160" r="10"/><circle cx="296" cy="256" r="9"/></g>
+<g fill="#ece9b8"><circle cx="120" cy="190" r="3"/><circle cx="160" cy="130" r="2.500"/><circle cx="450" cy="170" r="3"/><circle cx="222" cy="96" r="2.500"/><circle cx="110" cy="270" r="2"/><circle cx="466" cy="250" r="2"/></g>
+<path d="M60 300C130 284 170 306 230 296S330 282 380 296S460 306 500 292V322C440 330 400 312 340 320S200 330 150 318S90 322 60 326z" fill="#2c7059"/>
+<g class="escoba"><g transform="translate(318 196)" fill="#07130d" stroke="#07130d" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-74 14L56 -4" stroke-width="5"/><path d="M52 -8L92 -26L88 -14L100 -10L90 -2L98 8L84 8L54 1z" stroke-width="2"/>
+<path d="M-12 6C-6 -18 4 -34 14 -38C24 -22 42 -14 70 -22C52 2 24 12 -12 8z" stroke-width="2"/>
+<path d="M14 -28L-22 5" stroke-width="6"/><path d="M0 6L-14 24L-4 27" fill="none" stroke-width="6"/>
+<circle cx="9" cy="-43" r="8" stroke="none"/><path d="M3 -44L-7 -38L4 -37z" stroke-width="1"/>
+<path d="M-12 -47Q10 -58 32 -45Q10 -49 -12 -47z" stroke-width="3"/><path d="M0 -51Q8 -78 34 -80Q22 -70 22 -50z" stroke-width="2"/>
+</g></g>
+<path d="M60 400L84 356L96 384L116 338L136 388L156 352L176 396L240 404L330 392L352 356L370 390L392 334L416 388L436 350L456 386L476 346L500 392V490H60z" fill="#14402f"/>
+<path d="M60 440C140 416 240 432 320 426S450 414 500 430V490H60z" fill="#0a2118"/>
+<path d="M500 210C462 232 446 268 440 316M462 254C440 250 424 256 410 268M452 276C470 284 480 300 482 318M478 230C468 214 452 206 436 206" fill="none" stroke="#07130d" stroke-width="7" stroke-linecap="round"/>
+</g>
+<rect x="18" y="478" width="524" height="34" fill="#3d614d"/><rect x="18" y="478" width="524" height="6" fill="#8aa57f"/><rect x="18" y="500" width="524" height="12" fill="#20382c"/>
+<g fill="#050c08"><path d="M110 480C94 440 112 402 138 386C131 372 129 358 133 344L130 314L150 332C157 329 168 329 175 332L194 314L193 346C197 362 191 378 180 387C203 405 210 446 206 480z"/>
+<path d="M116 472C82 482 60 460 70 434C76 422 90 428 85 441C80 456 98 460 116 452z"/></g>
+<path d="M180 388C201 406 208 446 205 478M193 320L192 346C195 360 191 374 182 384" fill="none" stroke="#b9c98c" stroke-width="3" stroke-linecap="round"/>
+<g class="ojos"><ellipse cx="151" cy="354" rx="8" ry="6.500" fill="#ffc83d"/><ellipse cx="176" cy="354" rx="8" ry="6.500" fill="#ffc83d"/><path d="M151 349V359M176 349V359" stroke="#050c08" stroke-width="3" stroke-linecap="round"/></g>
+<path d="M161 364h5l-2.500 3z" fill="#a5231d"/>
+<rect x="356" y="452" width="132" height="26" fill="#a5231d"/><path d="M356 460H488M356 471H488" stroke="#6d1512" stroke-width="3"/>
+<rect x="370" y="430" width="104" height="22" fill="#eadfc4"/><rect x="370" y="430" width="12" height="22" fill="#4f6f3f"/><path d="M390 438H468M390 445H468" stroke="#b5a987" stroke-width="2"/>
+<path d="M410 372h24v18c18 6 24 40-12 40s-30-34-12-40z" fill="#eadfc4" opacity=".45"/><path d="M396 408c10-6 18 4 28 0s14-2 25 0c0 14-8 22-27 22s-26-8-26-22z" fill="#a9cc4e"/><rect x="408" y="360" width="28" height="13" rx="3" fill="#c08b55"/>
+</svg>
+</div>
+</section>
+
+<section class="mesa" id="mesa">
+<svg class="circulo" viewBox="0 0 1180 620" aria-hidden="true" fill="none" stroke="#eadfc4" stroke-width="3"><ellipse cx="590" cy="310" rx="580" ry="300"/><ellipse cx="590" cy="310" rx="530" ry="262" stroke-dasharray="3 16" stroke-width="8" stroke-linecap="round"/><ellipse cx="590" cy="310" rx="490" ry="236"/><path d="M590 74L878 501L124 219H1056L302 501z"/></svg>
+<div class="ancho">
+<h2>Prendé las velas y mirá cómo es</h2>
+<p id="aviso" aria-live="polite" style="font-size:22px;margin-top:8px"></p>
+<div class="puestos" id="puestos"></div>
+<div class="junto" id="junto"></div>
+</div>
+</section>
+
+<section class="estante" id="tiradas">
+<div class="ancho">
+<header><h2>¿Qué querés saber?</h2><p>Elegí el frasco según lo que te pica. Todas incluyen la foto de tu tirada y la explicación carta por carta.</p></header>
+<ul class="frascos">
+<li><div class="frasco" style="--jugo:#7c9638"><div class="etiqueta"><h3>Una pregunta</h3><p>Tres cartas para algo puntual. Te llega la foto y un audio por WhatsApp.</p><p class="precio">$6.000</p><a class="boton" data-msj="Hola, quiero una tirada de una pregunta.">Pedir esta</a></div></div></li>
+<li><div class="frasco" style="--jugo:#c5741d"><div class="etiqueta"><h3>Amor y vínculos</h3><p>Cinco cartas: vos, la otra persona y lo que hay en el medio. Foto y audio largo.</p><p class="precio">$10.000</p><a class="boton" data-msj="Hola, quiero una tirada de amor y vínculos.">Pedir esta</a></div></div></li>
+<li><div class="frasco" style="--jugo:#2d7d72"><div class="etiqueta"><h3>Cruz celta</h3><p>Diez cartas para ver todo el panorama. 45 minutos en vivo, por videollamada.</p><p class="precio">$18.000</p><a class="boton" data-msj="Hola, quiero una cruz celta por videollamada.">Pedir esta</a></div></div></li>
+</ul>
+</div>
+</section>
+
+<section class="libro" id="dudas">
+<div class="ancho"><div class="hojas">
+<div class="hoja"><h2>Cómo es la tirada</h2>
+<ol>
+<li><svg viewBox="0 0 58 58" aria-hidden="true"><path d="M44 4C26 8 14 24 12 44L8 54L18 46C36 44 48 28 48 6z" fill="#17130e"/><path d="M14 46C22 30 32 18 42 10M24 32L38 30M30 24L42 21" stroke="#eadfc4" stroke-width="2" fill="none"/></svg><div><h3>Me escribís tu pregunta</h3><p>Por WhatsApp, con tus palabras. Si no sabés cómo preguntarlo, lo armamos juntos.</p></div></li>
+<li><svg viewBox="0 0 58 58" aria-hidden="true"><g stroke="#eadfc4" stroke-width="2"><rect x="6" y="14" width="24" height="38" rx="3" fill="#17130e" transform="rotate(-14 18 33)"/><rect x="28" y="14" width="24" height="38" rx="3" fill="#17130e" transform="rotate(14 40 33)"/><rect x="17" y="8" width="24" height="40" rx="3" fill="#a5231d"/></g><path d="M29 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#eadfc4"/></svg><div><h3>Prendo la vela y tiro</h3><p>Mezclo pensando en lo tuyo y te saco una foto de la mesa tal como cayó.</p></div></li>
+<li><svg viewBox="0 0 58 58" aria-hidden="true"><path d="M2 30C14 12 44 12 56 30C44 48 14 48 2 30z" fill="#17130e"/><circle cx="29" cy="30" r="11" fill="#eadfc4"/><circle cx="29" cy="30" r="6" fill="#a5231d"/><path d="M29 2V9M12 6L16 13M46 6L42 13" stroke="#17130e" stroke-width="3" stroke-linecap="round"/></svg><div><h3>Te explico qué salió</h3><p>Carta por carta y después todas juntas. Si algo no te cierra, me repreguntás.</p></div></li>
+</ol></div>
+<div class="hoja"><h2>Antes de preguntar</h2>
+<div class="dudas">
+<div><h3>¿Y si sale una carta fea?</h3><p>Te la explico igual. La Muerte, por ejemplo, casi siempre habla de un cierre.</p></div>
+<div><h3>¿Es el futuro, sí o sí?</h3><p>No. Las cartas muestran hacia dónde va la cosa si todo sigue como está. Lo que hacés con eso es tuyo.</p></div>
+<div><h3>¿Puedo preguntar cualquier cosa?</h3><p>Casi. Para salud, plata grande o temas legales, primero un profesional.</p></div>
+<div><h3>¿Quién tira?</h3><p>Yo, Martín Sosa. Siempre la misma persona, siempre a mano y con mazo de verdad.</p></div>
+</div></div>
+<span class="senalador"></span>
+</div></div>
+</section>
+
+<section class="cierre"><div class="ancho">
+<div class="texto"><h2>Traé tu pregunta, yo pongo las cartas</h2><p>Escribime y te digo qué tirada te conviene.</p><a class="boton" data-msj="Hola, tengo una pregunta para las cartas.">Escribirme por WhatsApp</a></div>
+<svg viewBox="0 0 600 420" aria-hidden="true">
+<g fill="#d9ef8a"><circle class="burbuja" cx="230" cy="150" r="15"/><circle class="burbuja" cx="320" cy="140" r="22"/><circle class="burbuja" cx="396" cy="156" r="11"/></g>
+<path d="M452 34L330 190" stroke="#55331f" stroke-width="16" stroke-linecap="round"/>
+<ellipse cx="300" cy="176" rx="216" ry="40" fill="#0b1d15"/><ellipse cx="300" cy="174" rx="190" ry="28" fill="#d9ef8a"/><path d="M150 176c30-14 60 8 92-2s60 10 100 0 70 8 104-2c-10 18-72 30-146 30s-136-10-150-26z" fill="#b9d95c"/>
+<path d="M84 176C40 260 70 380 160 430H440C530 380 560 260 516 176C480 226 120 226 84 176z" fill="#0b1d15"/>
+<path d="M494 222C520 300 494 372 430 420" fill="none" stroke="#3f6b48" stroke-width="10" stroke-linecap="round"/>
+<path d="M92 214C40 200 26 262 78 290M508 214C560 200 574 262 522 290" fill="none" stroke="#0b1d15" stroke-width="14"/>
+<path d="M300 262a46 46 0 1 0 34 78a40 40 0 0 1-34-78z" fill="#8aa548"/><path d="M340 276l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#8aa548"/>
+</svg>
+</div></section>
+</main>
+<footer><div class="ancho">Nombre, precios y textos de ejemplo.</div></footer>
+
+<script>{
+// Número de WhatsApp con código de país y sin signos, por ejemplo 54911XXXXXXXX.
+const NUMERO = '';
+const wa = (msj) => `https://wa.me/${NUMERO}?text=${encodeURIComponent(msj)}`;
+const $ = (id) => document.getElementById(id);
+document.querySelectorAll('[data-msj]').forEach((a) => { a.href = wa(a.dataset.msj); });
+
+const T = '#17130e', H = '#eadfc4', R = '#a5231d', V = '#4f6f3f';
+const noche = `<rect width="100" height="130" fill="${T}"/>`;
+const espejo = (s) => s + `<g transform="matrix(-1 0 0 1 100 0)">${s}</g>`;
+const aspas = (n, d, f, cy) => Array.from({ length: n }, (_, i) => `<path d="${d}" fill="${f}" transform="rotate(${i * 360 / n} 50 ${cy})"/>`).join('');
+
+// num, nombre, clave, qué mirar, [fue, es, viene], dibujo
+const MAZO = [
+['II', 'La Sacerdotisa', 'un secreto bien guardado', 'el libro medio tapado: ella sabe algo y todavía no lo dice.',
+ ['Hubo algo que intuiste y te callaste.', 'Ya sabés la respuesta. Te falta decirla en voz alta.', 'Se viene una verdad que hoy está tapada.'],
+ `<path d="M50 16C28 16 22 60 14 130H86C78 60 72 16 50 16z" fill="${T}"/><ellipse cx="50" cy="48" rx="13" ry="17" fill="${H}"/><path d="M41 47q4 4 7 0M52 47q4 4 7 0M46 58h8" stroke="${T}" stroke-width="2" fill="none"/><path d="M28 8a22 20 0 0 0 44 0a24 13 0 0 1-44 0z" fill="${R}"/><circle cx="50" cy="13" r="6" fill="${R}"/><path d="M26 118Q30 84 36 68M74 118Q70 84 64 68" stroke="${H}" stroke-width="2" fill="none"/><path d="M28 84L50 91L72 84V110L50 117L28 110z" fill="${H}"/><path d="M50 91L72 84V110L50 117z" fill="${R}"/><path d="M33 94l12 4M33 101l12 4" stroke="${T}" stroke-width="2"/>`],
+['IX', 'El Ermitaño', 'un tiempo a solas', 'el farol: alumbra un solo paso, no todo el camino.',
+ ['Te corriste del ruido para poder pensar.', 'Estás buscando algo a tu ritmo, y está bien.', 'Vas a necesitar silencio antes de decidir.'],
+ `<path d="M84 22V130" stroke="${T}" stroke-width="5"/><path d="M56 12C36 24 36 62 28 130H80C80 78 76 30 56 12z" fill="${T}"/><path d="M54 32C44 38 43 54 50 60C61 58 64 42 54 32z" fill="${H}"/><path d="M46 54C46 76 54 88 58 92C62 80 62 64 60 52z" fill="${H}"/><path d="M50 46h4" stroke="${T}" stroke-width="3"/><path d="M42 122Q46 100 46 92M68 122Q70 100 68 84" stroke="${H}" stroke-width="2" fill="none"/><path d="M44 68L20 60V66" stroke="${T}" stroke-width="7" fill="none"/><path d="M12 68h16l4 8v22H8V76z" fill="${T}"/><path d="M13 78h14v16H13z" fill="${H}"/><path d="M20 78c5 6 5 14 0 15c-5-1-5-9 0-15z" fill="${R}"/><path d="M20 104v8M7 102l-4 6M33 102l3 6" stroke="${R}" stroke-width="3" stroke-linecap="round"/>`],
+['X', 'La Rueda', 'un giro de suerte', 'los rayos: lo que está abajo ya empezó a subir.',
+ ['Algo cambió sin pedirte permiso.', 'Todo se está moviendo. No es momento de trabarse.', 'Se da vuelta algo que parecía fijo.'],
+ `<path d="M22 130L50 68L78 130" stroke="${T}" stroke-width="7" fill="none"/>${aspas(8, 'M48 66L46 32H54L52 66z', T, 66)}<circle cx="50" cy="66" r="37" fill="none" stroke="${T}" stroke-width="10"/><circle cx="50" cy="66" r="37" fill="none" stroke="${H}" stroke-width="2" stroke-dasharray="4 7"/><circle cx="50" cy="66" r="10" fill="${R}" stroke="${T}" stroke-width="3"/><path d="M8 96C2 70 6 44 16 34C20 28 14 20 8 24" stroke="${V}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M36 26L34 8L43 15L50 4L57 15L66 8L64 26z" fill="${R}" stroke="${T}" stroke-width="3"/>`],
+['XIII', 'La Muerte', 'un final necesario', 'la flor al lado de la guadaña: corta para que crezca.',
+ ['Cerraste algo que ya no daba más.', 'Algo termina, y te cuesta soltarlo.', 'Se cierra una etapa. Casi nunca habla de una muerte real.'],
+ `${noche}<path d="M12 128L82 12" stroke="${H}" stroke-width="4"/><path d="M86 14C62 2 28 8 10 34C36 20 60 22 80 28z" fill="${R}"/><path d="M50 32C28 32 23 50 26 64C28 72 35 74 36 82H64C65 74 72 72 74 64C77 50 72 32 50 32z" fill="${H}"/><path d="M38 84H62V94Q50 101 38 94z" fill="${H}"/><path d="M44 80V96M50 80V98M56 80V96" stroke="${T}" stroke-width="2.500"/><circle cx="39" cy="60" r="8" fill="${T}"/><circle cx="61" cy="60" r="8" fill="${T}"/><path d="M50 67l-5 9h10z" fill="${T}"/><path d="M78 130C76 118 80 112 80 106M78 122q-9-1-11-8q9 0 11 8" stroke="${V}" stroke-width="3" fill="${V}"/><g fill="${R}" stroke="${T}"><circle cx="80" cy="94" r="6"/><circle cx="73" cy="101" r="6"/><circle cx="87" cy="101" r="6"/><circle cx="76" cy="108" r="6"/><circle cx="84" cy="108" r="6"/></g><circle cx="80" cy="102" r="4" fill="${H}"/>`],
+['XV', 'El Diablo', 'un enganche que tira', 'la cadena: está floja, se puede sacar.',
+ ['Te ataste a algo que te gustaba demasiado.', 'Hay un deseo o un hábito que decide por vos.', 'Se viene una tentación. Fijate qué te pide a cambio.'],
+ `${noche}${espejo(`<path d="M42 44C24 42 12 24 20 4C26 22 38 26 48 38z" fill="${H}"/><path d="M36 50L10 52L34 64z" fill="${H}"/><path d="M25 14l6-2M27 22l7-4M33 30l5-5" stroke="${T}" stroke-width="2"/>`)}<path d="M34 42Q50 34 66 42L61 76Q50 94 39 76z" fill="${R}"/>${espejo(`<path d="M37 54L48 60L38 63z" fill="${H}"/>`)}<path d="M44 74h12l-6 7z" fill="${T}"/><path d="M42 86L50 110L58 86Q50 92 42 86z" fill="${H}"/><g fill="none" stroke="${H}" stroke-width="3"><ellipse cx="12" cy="118" rx="9" ry="5"/><ellipse cx="27" cy="121" rx="9" ry="5"/><path d="M36 118c6-4 12-2 12 3"/><path d="M66 124c-6 0-8-6 0-8s14 8 6 9"/><ellipse cx="80" cy="121" rx="9" ry="5"/><ellipse cx="94" cy="118" rx="9" ry="5"/></g>`],
+['XVI', 'La Torre', 'un sacudón', 'el rayo: pega en la punta, y la base queda en pie.',
+ ['Se te cayó algo que creías firme.', 'Algo tiembla. Mejor mirarlo que taparlo.', 'Viene un sacudón que limpia.'],
+ `<path d="M0 118Q50 104 100 118V130H0z" fill="${V}"/><path d="M30 120L34 56H66L70 120z" fill="${T}"/><path d="M27 54V38H36V45H45V38H55V45H64V38H73V54z" fill="${T}" transform="rotate(15 70 54) translate(3 -5)"/><path d="M45 70a5 5 0 0 1 10 0v10H45z" fill="${R}"/><path d="M43 120v-14a7 7 0 0 1 14 0v14z" fill="${H}"/><path d="M36 92h9M56 88h10M36 78h6M58 100h9" stroke="${H}" stroke-width="2"/><path d="M34 0L18 30H30L16 58L46 24H34L48 0z" fill="${R}"/><path d="M84 66l8 3-4 7-7-4zM12 78l7-3 3 7-7 2zM86 92l5 2-3 5-5-3z" fill="${T}"/>`],
+['XVII', 'La Estrella', 'una calma nueva', 'el agua: corre sin que nadie la empuje.',
+ ['Después de lo feo, volviste a respirar.', 'Estás sanando, aunque vaya lento.', 'Llega calma, y con ella una buena idea.'],
+ `${noche}<path d="M50 6L55 32L74 16L62 37L90 42L62 47L74 68L55 52L50 80L45 52L26 68L38 47L10 42L38 37L26 16L45 32z" fill="${H}"/><circle cx="50" cy="42" r="8" fill="${R}"/><g fill="${H}"><path d="M14 14l1.500 4 4 1.500-4 1.500-1.500 4-1.500-4-4-1.500 4-1.500zM88 76l1.500 4 4 1.500-4 1.500-1.500 4-1.500-4-4-1.500 4-1.500zM86 12l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></g><path d="M10 78h13v5c9 4 8 20-6.500 20s-15-16-6.500-20z" fill="${R}" transform="rotate(62 18 88)"/><path d="M34 92C46 92 48 98 50 108" stroke="${H}" stroke-width="4" fill="none"/><path d="M-2 110q8-7 16 0t16 0 16 0 16 0 16 0 16 0 16 0V130H-2z" fill="${V}"/><path d="M4 120q7-5 14 0t14 0M60 122q7-5 14 0t14 0" stroke="${H}" stroke-width="2.500" fill="none"/>`],
+['XVIII', 'La Luna', 'una noche de dudas', 'los dos perros: uno es el miedo y el otro el instinto.',
+ ['Pasaste un tiempo sin ver claro.', 'Hay algo confuso. Esperá a ver mejor.', 'Vienen días de dudas. Prestá atención a lo que soñás.'],
+ `${noche}${aspas(16, 'M48 8L50 1L52 8z', R, 38)}<circle cx="50" cy="38" r="25" fill="${H}"/><path d="M56 14a25 25 0 0 1 0 48C66 50 60 44 66 40C60 36 66 26 56 14z" fill="${T}" opacity=".9"/><path d="M38 34q5 4 10 0M42 50q5 3 9-1" stroke="${T}" stroke-width="2.500" fill="none"/><path d="M36 74q-4 7 0 8q4-1 0-8M50 70q-4 7 0 8q4-1 0-8M64 74q-4 7 0 8q4-1 0-8" fill="${R}"/>${espejo(`<path d="M8 130V110C8 100 16 98 20 92L15 82L24 85L38 70L34 88C38 100 32 112 33 130z" fill="${H}"/><path d="M27 86l3-2M14 122V112M26 126v-10" stroke="${T}" stroke-width="2"/>`)}`],
+['XIX', 'El Sol', 'días claros', 'la cara de frente: no esconde nada.',
+ ['Tuviste una alegría que todavía te sostiene.', 'Las cosas están claras. Aprovechá.', 'Se acerca algo bueno, y a la vista de todos.'],
+ `${aspas(8, 'M44 32L50 2L56 32z', T, 54)}<g transform="rotate(22.500 50 54)">${aspas(8, 'M45 32Q42 22 49 16Q46 10 51 5Q58 14 54 20Q58 26 55 32z', R, 54)}</g><circle cx="50" cy="54" r="25" fill="${T}"/><circle cx="50" cy="54" r="21" fill="${H}"/><path d="M38 50q4-5 8 0M54 50q4-5 8 0M41 62q9 9 18 0M50 50v8" stroke="${T}" stroke-width="2.500" fill="none" stroke-linecap="round"/><path d="M0 122Q50 108 100 122V130H0z" fill="${V}"/><path d="M14 122V106M86 122V106M14 116q-8 0-9-7M86 116q8 0 9-7" stroke="${V}" stroke-width="4" fill="none"/><g fill="${R}"><circle cx="14" cy="102" r="7"/><circle cx="86" cy="102" r="7"/></g><g fill="${T}"><circle cx="14" cy="102" r="3"/><circle cx="86" cy="102" r="3"/></g>`],
+];
+
+const polilla = `<svg viewBox="0 0 100 164" aria-hidden="true"><g fill="none" stroke="${H}" stroke-width="2"><rect x="5" y="5" width="90" height="154" rx="4"/><circle cx="50" cy="82" r="40" stroke-dasharray="2 6" stroke-linecap="round" stroke-width="3"/></g><g fill="${H}">${espejo(`<path d="M48 70C38 50 18 48 10 54C12 72 24 86 46 84z"/><path d="M47 86C32 86 24 96 26 112C38 114 46 104 49 92z"/>`)}<path d="M50 60c5 6 6 34 0 50c-6-16-5-44 0-50z"/>${espejo('<path d="M50 26a9 9 0 1 0 0 18a12 12 0 0 1 0-18zM50 120a9 9 0 1 0 0 18a12 12 0 0 1 0-18z" transform="translate(-2 0)"/>')}</g>${espejo(`<circle cx="27" cy="67" r="6" fill="${R}"/><circle cx="27" cy="67" r="2.500" fill="${T}"/><circle cx="36" cy="100" r="3.500" fill="${R}"/>`)}<path d="M50 60C47 50 42 47 38 48M50 60C53 50 58 47 62 48" stroke="${H}" stroke-width="2" fill="none"/></svg>`;
+
+const CERA = [['#a5231d', '#74140f'], ['#eadfc4', '#b9ab86'], ['#4f6f3f', '#334b29']];
+const vela = ([c, s]) => `<svg viewBox="0 0 70 250" aria-hidden="true"><g class="llama"><path d="M35 8C52 34 50 60 35 62C20 60 18 34 35 8z" fill="#ff8a24"/><path d="M35 28C45 44 43 59 35 60C27 59 25 44 35 28z" fill="#ffe08a"/></g><path d="M35 56V78" stroke="${T}" stroke-width="4" stroke-linecap="round"/><path d="M14 76Q35 68 56 76V236H14z" fill="${c}"/><path d="M44 74Q52 74 56 76V236H42z" fill="${s}"/><path d="M14 76Q35 68 56 76V96Q52 116 49 96Q46 88 43 98V130Q39 142 35 130V96Q31 88 28 98V112Q24 122 21 110V96L14 92z" fill="${c}"/><path d="M2 238Q8 226 16 230T34 228T54 230T68 238Q64 250 35 250T2 238z" fill="${c}"/><path d="M2 240Q30 246 68 238Q64 250 35 250T2 240z" fill="${s}"/></svg>`;
+
+const LUGAR = ['Lo que fue', 'Lo que es', 'Lo que viene'];
+$('puestos').innerHTML = LUGAR.map((l, i) => `<div class="puesto"><span class="luz"></span><button type="button" class="vela">${vela(CERA[i])}<span class="carta"><span class="giro"><span class="dorso">${polilla}</span><span class="frente"></span></span></span></button><div class="dice"><h3>${l}</h3><div class="texto"></div></div></div>`).join('');
+const puestos = [...document.querySelectorAll('.puesto')];
+
+let salio = [], prendidas = new Set();
+function mezclar() {
+  const m = [...MAZO];
+  for (let i = m.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [m[i], m[j]] = [m[j], m[i]]; }
+  salio = m.slice(0, 3);
+  puestos.forEach((p, i) => { p.querySelector('.frente').innerHTML = `<i>${salio[i][0]}</i><svg viewBox="0 0 100 130" preserveAspectRatio="none" aria-hidden="true">${salio[i][5]}</svg><b>${salio[i][1]}</b>`; });
+}
+function mostrar() {
+  puestos.forEach((p, i) => {
+    const on = prendidas.has(i), [, nombre, , mira, dice] = salio[i];
+    p.classList.toggle('on', on);
+    p.querySelector('button').setAttribute('aria-label', on ? `${LUGAR[i]}: ${nombre}` : `Prender la vela de ${LUGAR[i].toLowerCase()}`);
+    p.querySelector('.texto').innerHTML = on ? `<strong>${dice[i]}</strong><p>En ${nombre}, mirá ${mira}</p>` : '<p>Tocá la vela para dar vuelta la carta.</p>';
+  });
+  const faltan = 3 - prendidas.size, [a, b, c] = salio;
+  $('aviso').textContent = ['Ya están las tres. Abajo van juntas.', 'Falta una vela.', 'Te prendí la primera. Seguí vos con las otras dos.', 'Tocá una vela y se da vuelta su carta.'][faltan];
+  $('junto').innerHTML = faltan
+    ? '<p>Una carta sola dice algo. Las tres juntas cuentan tu historia.</p>'
+    : `<div><p class="frase">Venís de ${a[2]}, estás en medio de ${b[2]} y se acerca ${c[2]}.</p><small>Esto salió al azar, para que veas cómo es. En la de verdad tiro yo, con tu pregunta.</small></div><div class="acciones"><a class="boton" href="${wa(`Hola, en tu página me salieron ${a[1]}, ${b[1]} y ${c[1]}. Quiero hacer mi pregunta.`)}">Quiero la de verdad</a><button type="button" class="boton hueco" id="otra">Apagar y tirar de nuevo</button></div>`;
+}
+puestos.forEach((p, i) => p.querySelector('button').addEventListener('click', () => { if (!prendidas.has(i)) { prendidas.add(i); mostrar(); } }));
+$('junto').addEventListener('click', (e) => {
+  if (e.target.id !== 'otra') return;
+  prendidas.clear(); mostrar();
+  puestos[0].querySelector('button').focus();
+  setTimeout(() => { mezclar(); mostrar(); }, 450); // cambia las cartas recién cuando quedaron boca abajo
+});
+mezclar(); prendidas.add(0); mostrar();
+
+// Yuyos secos colgando de la viga
+const hoja = 'M0 0C9 6 9 20 0 30C-9 20-9 6 0 0z';
+$('yuyos').innerHTML = [[60, 1, '#6f8a5a'], [190, .75, '#a8742c'], [330, .9, '#4f7a4a'], [520, .7, '#8c3a2c'], [660, 1, '#7c9638'], [820, .7, '#a8742c'], [1010, .8, '#6f8a5a'], [1200, .65, '#8c3a2c'], [1390, 1, '#4f7a4a']].map(([x, s, c], k) =>
+  `<g transform="translate(${x} 0) scale(${s}) rotate(${k % 2 ? 4 : -4})"><path d="M0 0V44" stroke="${H}" stroke-width="2"/>${[-26, -13, 0, 13, 26].map((g, i) => `<g transform="translate(0 40) rotate(${g})"><path d="M0 0V84" stroke="#2c4a3b" stroke-width="3"/>${[20, 40, 60, 80].map((y) => `<path d="${hoja}" fill="${c}" opacity="${i % 2 ? .75 : 1}" transform="translate(0 ${y}) rotate(${y % 40 ? 38 : -38}) scale(.8)"/>`).join('')}</g>`).join('')}<path d="M-8 40H8L5 52H-5z" fill="${R}"/></g>`).join('');
+}</script>
+</body>
+</html>
